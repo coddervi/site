@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="Проекты Багета — независимые цифровые продукты и технологии.">
+<title>Проекты Багета — официальный сайт</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #08090d;
+    --card: #12141c;
+    --text: #f7f7fb;
+    --muted: #9297a7;
+    --purple: #8969ff;
+    --blue: #49baff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    background: #663cff;
+    filter: blur(180px);
+    opacity: .16;
+    top: -350px;
+    left: 20%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,9,13,.75);
+    backdrop-filter: blur(25px);
+    border-bottom: 1px solid #ffffff0d;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav a {
+    color: #aaaebe;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.hero {
+    min-height: 780px;
+    padding: 180px 8% 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.tag {
+    border: 1px solid #ffffff20;
+    background: #ffffff08;
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: #b7aaff;
+    font-size: 12px;
+    margin-bottom: 32px;
+    animation: fadeUp .8s ease both;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 88px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 1.08;
+    max-width: 1000px;
+    animation: fadeUp .9s ease both;
+}
+
+.gradient {
+    background: linear-gradient(90deg,#a18aff,#5ebdff,#bd8aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin: 28px 0 35px;
+    animation: fadeUp 1s ease both;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 17px 29px;
+    background: linear-gradient(110deg,#795cff,#9674ff);
+    color: white;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 10px 40px #795cff45;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px #795cff65;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-label {
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.section-title {
+    font-size: clamp(32px,5vw,49px);
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 45px;
+    font-size: 14px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.project {
+    position: relative;
+    background: linear-gradient(145deg,#191b26,#101117);
+    border: 1px solid #ffffff12;
+    border-radius: 26px;
+    padding: 38px;
+    min-height: 400px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.project:hover {
+    transform: translateY(-9px);
+    border-color: #927aff80;
+    box-shadow: 0 25px 70px #0008;
+}
+
+.project::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .32;
+    right: -100px;
+    top: -100px;
+    pointer-events: none;
+}
+
+.vpn::after {
+    background: #795cff;
+}
+
+.weather::after {
+    background: #32aaff;
+}
+
+.project-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 21px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    background: #795cff20;
+    border: 1px solid #ffffff15;
+}
+
+.weather .project-icon {
+    background: #32aaff20;
+}
+
+.project h3 {
+    font-size: 29px;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.project p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 430px;
+    min-height: 95px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 13px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff14;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #c4c6d1;
+}
+
+.project-btn {
+    display: inline-block;
+    margin-top: 28px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    border-bottom: 1px solid #927aff;
+    padding-bottom: 7px;
+    transition: .2s;
+}
+
+.project-btn:hover {
+    color: #a993ff;
+    letter-spacing: .3px;
+}
+
+.about {
+    background: #101117;
+    border-top: 1px solid #ffffff0b;
+    border-bottom: 1px solid #ffffff0b;
+    text-align: center;
+}
+
+.about-inner {
+    max-width: 760px;
+    margin: auto;
+}
+
+.about p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 15px;
+}
+
+footer {
+    padding: 42px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777b89;
+    font-size: 12px;
+    gap: 20px;
+}
+
+footer strong {
+    color: white;
+}
+
+footer a {
+    color: #aaaebe;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:750px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 12px;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 700px;
+        padding: 150px 6% 90px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .project {
+        padding: 29px;
+        min-height: 380px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">БАГЕТ<span>.</span></div>
+    <div>
+        <a href="#projects">Проекты</a>
+        <a href="#about">О нас</a>
+    </div>
+</nav>
+
+<header class="hero">
+
+    <div class="tag">✦ НЕЗАВИСИМЫЕ IT-ПРОЕКТЫ</div>
+
+    <h1>
+        Создаём своё.<br>
+        <span class="gradient">Меняем цифровой мир.</span>
+    </h1>
+
+    <p>
+        Проекты Багета — независимая коллекция
+        цифровых продуктов, приложений и технологий.
+        Мы превращаем идеи в реальные проекты.
+    </p>
+
+    <a href="#projects" class="main-btn">
+        Исследовать проекты ↗
+    </a>
+
+</header>
+
+<section id="projects">
+
+    <div class="section-label">НАШИ РАЗРАБОТКИ</div>
+
+    <h2 class="section-title">Наши проекты.</h2>
+
+    <p class="section-desc">
+        Два проекта. Разные направления. Одна экосистема.
+    </p>
+
+    <div class="projects">
+
+        <!-- BGTVPN -->
+
+        <article class="project vpn">
+
+            <div class="project-icon">◈</div>
+
+            <h3>BGTVPN</h3>
+
+            <p>
+                VPN-проект с собственным приложением
+                и Telegram-ботом. Удобное взаимодействие
+                с VPN-сервисом и современные сетевые технологии.
+            </p>
+
+            <div class="status">
+                VPN · TELEGRAM · NETWORK
+            </div>
+
+            <br>
+
+            <a class="project-btn"
+               href="https://t.me/bgtvpn_bot"
+               target="_blank"
+               rel="noopener noreferrer">
+                Открыть Telegram-бота ↗
+            </a>
+
+        </article>
+
+        <!-- МетеоСфера -->
+
+        <article class="project weather">
+
+            <div class="project-icon">☀</div>
+
+            <h3>МетеоСфера</h3>
+
+            <p>
+                Погодное приложение для Android.
+                Следите за погодой и её изменениями
+                с помощью приложения МетеоСфера.
+            </p>
+
+            <div class="status">
+                ANDROID · RUSTORE
+            </div>
+
+            <br>
+
+            <a class="project-btn"
+               href="https://www.rustore.ru/catalog/app/com.meteosfera.pogoda"
+               target="_blank"
+               rel="noopener noreferrer">
+                Открыть в RuStore ↗
+            </a>
+
+        </article>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+
+    <div class="about-inner">
+
+        <div class="section-label">О ПРОЕКТЕ</div>
+
+        <h2 class="section-title">
+            Это только начало.
+        </h2>
+
+        <p>
+            «Проекты Багета» — независимая коллекция
+            разработок в сфере технологий и программного
+            обеспечения.
+
+            <br><br>
+
+            Мы экспериментируем, создаём собственные
+            продукты и воплощаем идеи в жизнь.
+
+            <br><br>
+
+            Никаких границ для новых идей.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div>
+        <strong>БАГЕТ.</strong>
+        Проекты и технологии
+    </div>
+
+    <div>
+        © 2026 Проекты Багета
+    </div>
+
+    <div>
+        <a href="https://t.me/bgtvpn_bot" target="_blank">
+            Telegram ↗
+        </a>
+    </div>
+
+</footer>
+
+</body>
+</html>
